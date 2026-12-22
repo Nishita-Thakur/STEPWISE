@@ -1,0 +1,180 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEPWISE</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22519%20434%20400%20400%22%3E%3Crect%20x%3D%22519%22%20y%3D%22434%22%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22519%22%20y%3D%22674%22%20width%3D%2277%22%20height%3D%22108%22%20fill%3D%22%23071a35%22/%3E%3Crect%20x%3D%22596%22%20y%3D%22616%22%20width%3D%22108%22%20height%3D%2258%22%20fill%3D%22%23071a35%22/%3E%3Crect%20x%3D%22733%22%20y%3D%22487%22%20width%3D%2279%22%20height%3D%2293%22%20fill%3D%22%23071a35%22/%3E%3Crect%20x%3D%22596%22%20y%3D%22674%22%20width%3D%22108%22%20height%3D%22108%22%20fill%3D%22%2308c4e0%22/%3E%3Crect%20x%3D%22704%22%20y%3D%22580%22%20width%3D%22108%22%20height%3D%22108%22%20fill%3D%22%2308c4e0%22/%3E%3Crect%20x%3D%22812%22%20y%3D%22487%22%20width%3D%22107%22%20height%3D%22108%22%20fill%3D%22%2308c4e0%22/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0b0f19;--card:#141b2b;--ink:#e8eefc;--mute:#8793b0;--line:#2a3550;--blue:#4f8cff;--hot:#ff8a4c;--flash:#5a4a12;--navy:#e8eefc}
+:root.light{color-scheme:light;--bg:#f5f7fb;--card:#fff;--ink:#172033;--mute:#66728a;--line:#d5ddeb;--blue:var(--blue);--hot:var(--hot);--flash:#ffe58f;--navy:#071a35}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+header,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-block:1px solid var(--line)}
+button,select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}button:hover{border-color:var(--blue)}#run,#play{background:var(--blue);color:#fff}
+main{flex:1;min-height:0;display:grid;grid-template-columns:var(--w,38%) 8px minmax(0,1fr);gap:6px;padding:12px}
+#split{cursor:col-resize;background:var(--line);border-radius:4px}section{display:flex;flex-direction:column;min-width:0;min-height:0;gap:10px}
+textarea,#view,pre{width:100%;font:14px/1.7 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;margin:0;padding:12px;overflow:auto;white-space:pre}
+#code,#view{flex:1;min-height:0;resize:none}#input{height:64px;flex:none}#view{display:none}.on #view{display:block}.on #code{display:none}
+#view div{cursor:pointer}#view div.hi{background:var(--flash)}#view i{display:inline-block;width:34px;color:var(--mute);font-style:normal}#view u{float:right;text-decoration:none;color:var(--mute);font-size:11px}
+#say{background:var(--card);border-left:4px solid var(--blue);border-radius:8px;padding:12px 16px}#say.bad{border-color:#ff5a5a}
+#world{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px}#out{flex:none;min-height:42px;max-height:88px;padding:8px 12px}#out.tall{max-height:45vh}#outh{cursor:pointer;color:var(--mute)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;flex:none}.box>small{display:block;color:var(--mute);margin-bottom:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap}.cell{text-align:center;min-width:48px;max-width:260px;overflow-wrap:anywhere}.cell b{display:block;padding:9px;border:2px solid var(--line);border-radius:8px}
+.cell small{display:block;color:var(--mute)}.cell em{display:block;color:var(--hot);font-style:normal;font-weight:700}.cell.at b{border-color:var(--hot)}.cell b.new{background:var(--flash)}
+svg{display:block}svg text{fill:var(--ink);font:14px ui-monospace,monospace;text-anchor:middle}
+table{border-collapse:collapse;font:13px ui-monospace,monospace}td,th{border:1px solid var(--line);padding:4px 10px;max-width:260px;overflow-wrap:anywhere}tr{cursor:pointer}tr.hi{outline:2px solid var(--blue)}td.new{background:var(--flash)}
+#seek{flex:1}@media(max-width:850px){main{display:flex;flex-direction:column;overflow:auto}#split{display:none}section{min-height:460px;flex:none}}
+.icon{padding:8px;display:flex}.icon .moon,.icon .small,.light .icon .sun,.icon.on .big{display:none}.light .icon .moon,.icon.on .small{display:block}
+#editor{flex:1;min-height:0;display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}#editor textarea,#editor pre{border:0;border-radius:0;background:none}#nums{width:52px;flex:none;overflow:hidden;text-align:right;color:var(--mute);border-right:1px solid var(--line);padding:12px 8px 40px}#code{min-width:0}.on #editor{display:none}
+</style>
+<header><span style="margin-right:auto;display:flex;align-items:center;gap:10px"><svg width="42" height="31" viewBox="519 487 400 295" aria-hidden="true"><rect x="519" y="674" width="77" height="108" style="fill:var(--navy)"/><rect x="596" y="616" width="108" height="58" style="fill:var(--navy)"/><rect x="733" y="487" width="79" height="93" style="fill:var(--navy)"/><rect x="596" y="674" width="108" height="108" fill="#08c4e0"/><rect x="704" y="580" width="108" height="108" fill="#08c4e0"/><rect x="812" y="487" width="107" height="108" fill="#08c4e0"/></svg><b style="font-size:21px;letter-spacing:.5px;color:var(--navy)">STEPWISE</b></span><select id="lang"><option value="cpp">C++</option><option value="c">C</option><option value="python">Python</option><option value="java">Java</option></select>
+<button id="run">Visualise</button><button id="edit">Edit code</button><button id="clear">Clear code</button><button id="table">Trace table</button><button id="theme" class="icon" title="Light mode" aria-label="Light mode"><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><button id="full" class="icon" title="Full screen" aria-label="Full screen"><svg class="big" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg><svg class="small" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h5V3M21 8h-5V3M8 21v-5H3M16 21v-5h5"/></svg></button></header>
+<main>
+<section><div id="editor"><pre id="nums" aria-hidden="true">1</pre><textarea id="code" spellcheck="false" placeholder="Paste or type your code here"></textarea></div><div id="view"></div><textarea id="input" placeholder="Program input (if your code reads any)"></textarea></section><div id="split" title="Drag to resize"></div>
+<section><div id="say">Paste your code and press Visualise.</div><div id="world"></div><small id="outh" title="Click to expand or shrink">Output ⇕</small><pre id="out"></pre></section>
+</main>
+<footer><button id="first">Restart</button><button id="prev">Back</button><button id="play">Play</button><button id="next">Next</button>
+<input id="seek" type="range" min="0" value="0" aria-label="Step"><span id="count">0 / 0</span>
+<select id="speed"><option value="1200">0.5x</option><option value="600" selected>1x</option><option value="250">2x</option><option value="100">5x</option></select></footer>
+<script>
+const $=id=>document.getElementById(id);
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const S=(t,a,x)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e};
+let steps=[],res={},i=0,timer,seen={},old={},src=[];
+const txt=v=>v===null||typeof v!=="object"?String(v):v.k==="ptr"?(v.to?"→ node":"null"):v.k==="obj"?Object.entries(v.v).map(([k,x])=>k+":"+txt(x)).join(" "):v.k==="map"?"{"+v.v.map(p=>p.map(txt).join(": ")).join(", ")+"}":"["+v.v.map(txt).join(", ")+"]";
+const isList=v=>v&&Array.isArray(v.v)&&v.k!=="map";
+// a graph is recognised by shape: neighbour lists that are in range and point back
+function isGraph(name,v){
+  if(!isList(v)||v.v.length<2||!v.v.every(isList))return false;
+  const a=v.v.map(r=>r.v.map(Number)),n=a.length;
+  if(!a.every((r,u)=>r.every(x=>Number.isInteger(x)&&x>=0&&x<n&&x!==u)))return false;
+  return /adj|graph/i.test(name)||(a.some(r=>r.length)&&a.every((r,u)=>new Set(r).size===r.length&&r.every(x=>a[x].includes(u))));
+}
+function cell(key,v,label,marks){
+  const c=E("div","cell"+(marks&&marks.length?" at":"")),t=txt(v),b=E("b",key in old&&old[key]!==t?"new":"",t);seen[key]=t;
+  c.append(b);if(key in old&&old[key]!==t)c.append(E("small","","was "+old[key]));if(label!==undefined)c.append(E("small","",label));if(marks&&marks.length)c.append(E("em","",marks.join(" ")));return c;
+}
+function graph(adj,vars){
+  const n=adj.length,R=Math.max(100,n*16),s=S("svg",{width:2*R+60,height:2*R+60}),at=k=>[R+30+R*Math.sin(6.283*k/n),R+30-R*Math.cos(6.283*k/n)];
+  adj.forEach((r,u)=>r.v.forEach(x=>{const[a,b]=at(u),[c,d]=at(+x);s.append(S("line",{x1:a,y1:b,x2:c,y2:d,stroke:"var(--line)","stroke-width":2}))}));
+  const vis=Object.entries(vars).find(([k])=>/^(vis|seen)/i.test(k));
+  for(let k=0;k<n;k++){const[x,y]=at(k),who=Object.keys(vars).filter(q=>/^(u|v|node|cur|src)$/.test(q)&&vars[q]===String(k));
+    s.append(S("circle",{cx:x,cy:y,r:20,fill:vis&&["1","true","True"].includes((vis[1].v||[])[k])?"#1f8a5f":"var(--card)",stroke:who.length?"var(--hot)":"var(--blue)","stroke-width":who.length?5:2}),S("text",{x,y:y+4},k),S("text",{x,y:y-26},who.join(" ")))}
+  return s;
+}
+function structure(name,v,vars,key){
+  const box=E("div","box");box.append(E("small","",name+" · "+v.k));
+  const row=(a,k,idx)=>{const r=E("div","row");a.forEach((x,n)=>r.append(cell(k+n,x,n,idx?Object.keys(vars).filter(q=>/^(i|j|k|l|r|lo|hi|mid|left|right|start|end)$/.test(q)&&vars[q]===String(n)):null)));if(!a.length)r.append(E("span","","empty"));return r};
+  if(v.k==="map"){const r=E("div","row");v.v.forEach(([k,x])=>r.append(cell(key+txt(k),x,txt(k))));box.append(r)}
+  else if(v.k==="obj")box.append(E("span","",txt(v)));
+  else if(isGraph(name,v))box.append(graph(v.v,vars));
+  else if(v.v.length&&v.v.every(isList))v.v.forEach((r,n)=>box.append(row(r.v,key+n+",")));
+  else if(v.k==="stack"){const r=row(v.v,key);r.style.flexDirection="column-reverse";box.append(r)}
+  else box.append(row(v.v,key,v.k==="array"||v.k==="vector"));
+  return box;
+}
+function heapView(heap,names){
+  const links=a=>Object.entries(heap[a]).flatMap(([f,v])=>(v&&v.k==="ptr"?[v]:v&&v.v&&v.k!=="map"?v.v:[]).filter(x=>x&&heap[x.to]&&!/prev|parent/i.test(f)).map(x=>x.to));
+  const pos={},child=new Set(Object.keys(heap).flatMap(links));let col=0,deep=0;
+  const place=(a,d)=>{if(pos[a])return;pos[a]={d};deep=Math.max(deep,d);
+    const tree=Object.keys(heap[a]).some(f=>/left|right|child/i.test(f)),ks=links(a);
+    if(!tree){pos[a].x=col++;ks.forEach(k=>place(k,d));return}
+    const start=col;ks.forEach(k=>place(k,d+1));if(col===start)col++;pos[a].x=(start+col-1)/2};
+  [...Object.keys(heap).filter(a=>!child.has(a)),...Object.keys(heap)].forEach(a=>place(a,0));
+  // wrap long text onto more lines, never cut it off
+  const wrap=t=>t.match(/.{1,18}(?:\s|$)|.{1,18}/g)||[""],width=l=>Math.max(...l.map(x=>x.length))*8.5;
+  const info={};for(const a in heap){const data=wrap(Object.values(heap[a]).filter(v=>typeof v!=="object").join(", ")),tag=wrap([...new Set(names[a]||[])].join(", "));
+    info[a]={data,tag,w:Math.max(46,width(data)+20),h:Math.max(44,data.length*17+18)}}
+  const all=Object.values(info),gap=Math.max(90,...all.map(n=>Math.max(n.w,width(n.tag))+40));
+  const top=Math.max(...all.map(n=>n.h/2+n.tag.length*17))+8,level=Math.max(100,...all.map(n=>n.h+n.tag.length*17+40));
+  const lines=(x,y,l,cls)=>{const t=S("text",{x,y});l.forEach((v,n)=>t.append(S("tspan",{x,dy:n?17:0},v)));return t};
+  const X=a=>gap/2+pos[a].x*gap,Y=a=>top+pos[a].d*level,s=S("svg",{width:Math.max(1,col)*gap,height:deep*level+top+50});
+  for(const a in heap)for(const b of links(a)){const dx=X(b)-X(a),dy=Y(b)-Y(a),L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+    const cut2=Math.min((info[b].w/2+4)/(Math.abs(ux)||1e-6),(info[b].h/2+4)/(Math.abs(uy)||1e-6)),x=X(b)-ux*cut2,y=Y(b)-uy*cut2;
+    s.append(S("line",{x1:X(a),y1:Y(a),x2:x,y2:y,stroke:"var(--mute)","stroke-width":2}),S("path",{d:`M${x} ${y}L${x-10*ux-6*uy} ${y-10*uy+6*ux}L${x-10*ux+6*uy} ${y-10*uy-6*ux}Z`,fill:"var(--blue)"}))}
+  for(const a in heap){const{data,tag,w}=info[a];seen[a]=data+links(a);
+    const c=S("rect",{x:X(a)-w/2,y:Y(a)-info[a].h/2,width:w,height:info[a].h,rx:22,fill:old[a]!==seen[a]?"var(--flash)":"var(--card)",stroke:tag[0]?"var(--hot)":"var(--blue)","stroke-width":3});
+    c.append(S("title",{},Object.entries(heap[a]).map(([k,v])=>k+" = "+txt(v)).join("\n")));
+    s.append(c,lines(X(a),Y(a)+5-(data.length-1)*8.5,data),lines(X(a),Y(a)-info[a].h/2-8-(tag.length-1)*17,tag))}
+  const box=E("div","box");box.append(E("small","","linked nodes (hover for all fields)"),s);return box;
+}
+function side(){const s=steps[i];$("out").textContent=s?(i===steps.length-1?res.output:s.out):res.error||""}
+let table=false,backup="";
+function explain(m=""){m=m.replace(/[‘’]/g,"'");
+  const line=(m.match(/(?:main\.\w+|\.java):(\d+)/)||m.match(/line (\d+)/)||[])[1],at=line?" on line "+line:"";
+  const rules=[[/WinMain|undefined reference to .main/,"Your code has no main() function. Add one and try again."],
+   [/expected [^\n]*';'|';' expected/,"A semicolon seems to be missing"+at+" (or just above it)."],
+   [/was not declared|undeclared|cannot find symbol|NameError/,"A name is used before it is declared"+at+". Check the spelling and includes."],
+   [/expected '[)}\]]'|reached end of file|was never closed/,"A bracket is not closed"+at+"."],
+   [/SIGSEGV|NullPointer/,"The program crashed by using memory it shouldn't, often a null pointer or bad index"+at+"."],
+   [/Timed out/,"Your program ran too long. Look for a loop that never ends, or missing input."],
+   [/Tool not found|needs a JDK/,"A required tool is not installed. Details are in Output."]];
+  const hit=rules.find(r=>r[0].test(m));return hit?hit[1]:"Something went wrong"+at+". The full message is in Output."
+}
+function traceTable(){
+  const flat=s=>Object.fromEntries(s.stack.flatMap(f=>Object.entries(f.vars).map(([k,v])=>[f.func+"."+k,txt(v)])));
+  const rows=steps.map(flat),cols=[...new Set(rows.flatMap(Object.keys))].slice(0,14),box=E("div","box"),t=E("table"),head=E("tr");
+  ["step","line",...cols].forEach(c=>head.append(E("th","",c)));t.append(head);
+  rows.forEach((r,n)=>{const tr=E("tr",n===i?"hi":"");tr.append(E("td","",n+1),E("td","",steps[n].line));
+    cols.forEach(c=>tr.append(E("td",n&&r[c]!==rows[n-1][c]?"new":"",r[c]??"")));tr.onclick=()=>go(n);t.append(tr)});
+  box.append(t);return box;
+}
+function draw(){
+  const s=steps[i],prev=steps[i-1];if(!s)return;old=seen;seen={};
+  [...$("view").children].forEach((d,n)=>d.className=n+1===s.line?"hi":"");
+  const hi=$("view").children[s.line-1];if(hi)$("view").scrollTop=hi.offsetTop-$("view").offsetTop-120;
+  const names={},out=[],done=new Set();
+  s.stack.forEach((f,n)=>{const plain=E("div","row"),id=(s.stack.length-n)+f.func;
+    for(const[k,v]of Object.entries(f.vars)){
+      if(v&&v.k==="ptr"){if(v.to)(names[v.to]=names[v.to]||[]).push(k)}
+      else if(v&&typeof v==="object"){if(!done.has(k+txt(v))){done.add(k+txt(v));out.push(structure(k,v,f.vars,id+k))}}
+      else plain.append(cell(id+k,v,k))}
+    if(plain.children.length){const b=E("div","box");b.append(E("small","",f.func+"()"),plain);out.unshift(b)}});
+  if(Object.keys(s.heap).length)out.push(heapView(s.heap,names));
+  if(s.stack.filter(f=>f.func!=="global").length>1)out.unshift(E("div","box","Function calls: "+s.stack.filter(f=>f.func!=="global").map(f=>f.func).reverse().join(" → ")));
+  $("world").replaceChildren(...(table?[traceTable()]:out));
+  const ch=[],a=prev&&prev.stack[0],b=s.stack[0];
+  if(a&&s.stack.length>prev.stack.length)ch.push("called "+b.func+"()");
+  else if(a&&s.stack.length<prev.stack.length)ch.push("returned to "+b.func+"()");
+  else if(a)for(const k in b.vars){const x=k in a.vars?txt(a.vars[k]):null,y=txt(b.vars[k]);if(x!==y)ch.push(x===null?k+" = "+y:k+": "+x+" → "+y)}
+  $("say").textContent="Line "+s.line+(ch.length?". "+ch.join(", "):"")+(i===steps.length-1&&res.error?". "+explain(res.error):"");
+  $("seek").value=i;$("count").textContent=(i+1)+" / "+steps.length;side();
+}
+const stop=()=>{clearInterval(timer);timer=null;$("play").textContent="Play"};
+const go=n=>{if(!steps.length)return;i=Math.max(0,Math.min(steps.length-1,n));draw()};
+function edit(){stop();i=0;$("seek").value=0;$("seek").max=0;$("count").textContent="0 / 0";$("say").className="";steps=[];res={};document.body.classList.remove("on");$("world").replaceChildren();$("say").textContent="Paste your code and press Visualise.";side()}
+function play(){if(timer)return stop();if(!steps.length)return;if(i>=steps.length-1)go(0);$("play").textContent="Pause";timer=setInterval(()=>i<steps.length-1?go(i+1):stop(),+$("speed").value)}
+$("play").onclick=play;$("speed").onchange=()=>{if(timer){stop();play()}};
+$("next").onclick=()=>{stop();go(i+1)};$("prev").onclick=()=>{stop();go(i-1)};$("first").onclick=()=>{stop();go(0)};
+$("seek").oninput=e=>{stop();go(+e.target.value)};$("edit").onclick=edit;$("lang").onchange=edit;
+$("full").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$("clear").onclick=()=>{const c=$("code");if(c.value){backup=c.value;c.value="";$("clear").textContent="Undo clear"}else if(backup){c.value=backup;backup="";$("clear").textContent="Clear code"}edit()};
+$("code").oninput=()=>$("clear").textContent="Clear code";
+$("table").onclick=()=>{table=!table;$("table").textContent=table?"Show drawing":"Trace table";draw()};
+const label=(b,t)=>{b.title=t;b.setAttribute("aria-label",t)};
+$("outh").onclick=()=>$("out").classList.toggle("tall");
+$("theme").onclick=()=>label($("theme"),document.documentElement.classList.toggle("light")?"Dark mode":"Light mode");
+document.addEventListener("fullscreenchange",()=>{$("full").classList.toggle("on",!!document.fullscreenElement);label($("full"),document.fullscreenElement?"Exit full screen":"Full screen")});
+$("split").onpointerdown=e=>{$("split").setPointerCapture(e.pointerId);$("split").onpointermove=m=>document.querySelector("main").style.setProperty("--w",Math.max(20,Math.min(65,m.clientX/innerWidth*100))+"%")};
+$("split").onpointerup=()=>$("split").onpointermove=null;
+const number=()=>{$("nums").textContent=$("code").value.split("\n").map((l,n)=>n+1).join("\n");$("nums").scrollTop=$("code").scrollTop};
+// pick the language from the code itself when the signs are clear
+function guess(c){
+  if(/System\.out\.|public\s+(static\s+void|class)\b|^import java\./m.test(c))return"java";
+  if(/std::|\bcout\b|\bcin\b|using namespace|#include\s*<(iostream|vector|bits\/)/.test(c))return"cpp";
+  if(/#include\s*<std(io|lib)\.h>/.test(c))return"c";
+  if(/^\s*def \w+\(.*\).*:\s*$|^\s*class \w+(\(.*\))?:\s*$|^\s*(for|while|if) [^{;]*:\s*$|^print\(.*\)\s*$/m.test(c))return"python";
+}
+const detectLang=()=>{const g=guess($("code").value);if(g)$("lang").value=g};
+$("code").addEventListener("input",()=>{number();detectLang()});
+$("code").onscroll=()=>$("nums").scrollTop=$("code").scrollTop;
+$("clear").addEventListener("click",number);
+$("run").onclick=async()=>{number();detectLang();
+  edit();if(!$("code").value.trim()){$("say").textContent="Write or paste some code first.";return}
+  $("say").textContent="Running your code…";src=$("code").value.split("\n");
+  try{res=await(await fetch("/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lang:$("lang").value,code:$("code").value,input:$("input").value})})).json()}
+  catch(e){res={error:"Could not reach the server."}}
+  steps=res.steps||[];seen={};i=0;
+  if(!steps.length){$("say").textContent=explain(res.error);$("say").className="bad";side();return}
+  document.body.classList.add("on");
+  $("view").replaceChildren(...src.map((l,n)=>{const d=E("div");const hits=steps.filter(x=>x.line===n+1).length;d.append(E("i","",n+1),l);if(hits>1)d.append(E("u","","ran "+hits+"×"));d.title="Jump to the next time this line runs";
+    d.onclick=()=>{stop();let k=steps.findIndex((s,j)=>j>i&&s.line===n+1);if(k<0)k=steps.findIndex(s=>s.line===n+1);if(k>=0)go(k)};return d}));
+  $("seek").max=steps.length-1;go(0);
+};
+</script>
